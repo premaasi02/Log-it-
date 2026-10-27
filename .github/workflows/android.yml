@@ -20,9 +20,9 @@ jobs:
       - name: Build release APK
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
-      - run: cp android/app/build/outputs/apk/release/app-release.apk golden-ratio.apk
+      - run: cp android/app/build/outputs/apk/release/app-release.apk log-it.apk
       - uses: actions/upload-artifact@v4
-        with: { name: golden-ratio-apk, path: golden-ratio.apk }
+        with: { name: log-it-apk, path: log-it.apk }
       - name: Publish as a release
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create "build-${{ github.run_number }}" golden-ratio.apk --title "Build ${{ github.run_number }}" --notes "Automatic build of ${{ github.sha }}"
+        run: gh release create "build-${{ github.run_number }}" log-it.apk --title "Build ${{ github.run_number }}" --notes "Automatic build of ${{ github.sha }}"

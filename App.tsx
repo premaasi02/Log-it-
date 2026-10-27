@@ -828,7 +828,7 @@ function SettingsScreen({ c, data, now, update }: { c: C; data: Data; now: Date;
       <View>
         <Label c={c}>YOUR DATA</Label>
         <Rows c={c}>
-          <Row c={c} label="Export my log (CSV)" onPress={() => Share.share({ message: toCsv(data), title: 'golden-ratio-log.csv' })}><Text style={{ color: c.faint, fontSize: 18 }}>›</Text></Row>
+          <Row c={c} label="Export my log (CSV)" onPress={() => Share.share({ message: toCsv(data), title: 'log-it.csv' })}><Text style={{ color: c.faint, fontSize: 18 }}>›</Text></Row>
           <Row c={c} label="Restart 30-day challenge" onPress={() => Alert.alert('Restart the challenge?', 'Today becomes day 1. Your log is kept.', [
             { text: 'Cancel', style: 'cancel' },
             { text: 'Restart', onPress: () => set({ startDate: today }) },
